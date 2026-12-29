@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.20)
-set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH
-    "Path to psxrecomp")
+if(EXISTS "G:/Proyectos/decomp-ps1/psxrecomp/runtime/runtime.cmake")
+    set(PSXRECOMP_ROOT "G:/Proyectos/decomp-ps1/psxrecomp" CACHE PATH
+        "Path to psxrecomp" FORCE)
+else()
+    set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH
+        "Path to psxrecomp")
+endif()
+if(EXISTS "G:/Proyectos/decomp-ps1/metal-gear-solid-recomp/recomp-ui/recomp_ui.cmake")
+    set(RECOMP_UI_ROOT "G:/Proyectos/decomp-ps1/metal-gear-solid-recomp/recomp-ui" CACHE PATH
+        "Path to recomp-ui" FORCE)
+endif()
 if(NOT EXISTS "${PSXRECOMP_ROOT}/runtime/runtime.cmake")
     message(FATAL_ERROR
         "PSXRecomp runtime is missing: ${PSXRECOMP_ROOT}/runtime/runtime.cmake\n"
@@ -21,8 +30,12 @@ project(AlundraRecomp LANGUAGES C CXX)
 # if(EXISTS "${PSXRECOMP_ROOT}/lib/recomp-net/CMakeLists.txt")
 #     set(PSX_NETPLAY ON CACHE BOOL "..." FORCE)
 # endif()
-set(PSX_SETUP_WIZARD ON CACHE BOOL
-    "Advertise first-run setup wizard + Generate & rebuild in recomp-ui" FORCE)
+if(ANDROID)
+    set(PSX_SETUP_WIZARD OFF CACHE BOOL "" FORCE)
+else()
+    set(PSX_SETUP_WIZARD ON CACHE BOOL
+        "Advertise first-run setup wizard + Generate & rebuild in recomp-ui" FORCE)
+endif()
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
 # This project's own mod catalog. The FRAMEWORK stages it -- together with its
@@ -55,13 +68,15 @@ psxrecomp_add_game_runtime(psx-runtime
 
 # Stage runtime configs next to the exe for direct build/ launches. Only copy
 # files that exist — never fail POST_BUILD when game_options.toml is absent.
-foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)
-    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}")
-        add_custom_command(TARGET psx-runtime POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}"
-                "$<TARGET_FILE_DIR:psx-runtime>/${_PSX_RUNTIME_CONFIG}"
-            COMMENT "Staging ${_PSX_RUNTIME_CONFIG}"
-            VERBATIM)
-    endif()
-endforeach()
+if(NOT ANDROID)
+    foreach(_PSX_RUNTIME_CONFIG game.toml game_options.toml)
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}")
+            add_custom_command(TARGET psx-runtime POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${CMAKE_CURRENT_SOURCE_DIR}/${_PSX_RUNTIME_CONFIG}"
+                    "$<TARGET_FILE_DIR:psx-runtime>/${_PSX_RUNTIME_CONFIG}"
+                COMMENT "Staging ${_PSX_RUNTIME_CONFIG}"
+                VERBATIM)
+        endif()
+    endforeach()
+endif()

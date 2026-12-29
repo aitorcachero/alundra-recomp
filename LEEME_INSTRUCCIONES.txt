@@ -1,51 +1,42 @@
 ================================================================================
-  ALUNDRA RECOMPILED (4K HD-2D MASTER EDITION)
+  ALUNDRA RECOMPILED v1.1.0 (4K HD-2D MASTER EDITION)
   Port Nativo para PC (Windows x64) - Matrix Software / Sony Computer Entertainment
 ================================================================================
 
-¡Bienvenido a la edicion definitiva remasterizada de Alundra para PC!
-
-CARACTERISTICAS DE ESTA VERSION:
-- Resolucion interna 4K UHD nativa con Supersampling 8K (SSAA 2.0x).
-- Shader HD-2D Crystal-Clear con realce de texturas pixel-art xBRZ/Bicubic,
-  curva tonal rica y cero distorsion.
-- Formato panoramico 16:9 y soporte 21:9 Ultra-Panoramico (Ultrawide) con interfaz
-  y menus protegidos contra estiramiento.
-- Rendimiento ultra fluido a 60 FPS sin tirones (microstuttering).
-- Lanzador nativo silencioso Alundra.exe compilado en C con autodeteccion
-  inteligente de aspecto de monitor (16:9 vs 21:9) y cero consolas negras.
-- 100% Legal y libre de derechos de autor (no incluye ISOs comerciales).
-
---------------------------------------------------------------------------------
-COMO JUGAR EN 3 SIMPLES PASOS:
---------------------------------------------------------------------------------
-
-1. Copia tu disco original de Alundra en formatos .BIN/.CUE, .ISO, .PBP o .CHD
-   en la carpeta 'alundra_disc\'.
-   
-2. Haz doble clic en 'PREPARAR_DISCO.bat' (detectara tu version y region en 1 segundo).
-
-3. ¡Listo! Para jugar tienes varias opciones:
-   - 'Alundra.exe' : Lanzador silencioso de maximo rendimiento (autodetecta monitor).
-   - 'JUGAR_ALUNDRA.bat' : Lanzador estandar 16:9 Panoramico 4K.
-   - 'JUGAR_ALUNDRA_21_9_ULTRAWIDE.bat' : Modo 21:9 Ultra-Panoramico.
-   - 'JUGAR_ALUNDRA_4K_43.bat' : Modo 4:3 Clasico Pixel-Perfect.
+NOVEDADES v1.1.0:
+- BIOS OpenBIOS incluida en 'bios/openbios.bin' (soluciona errores de BIOS).
+- Nuevo Launcher moderno 'Alundra_Launcher.exe' con opciones de:
+  * Resolucion 4K / 1080p / Nativa, Supersampling y Aspecto 16:9 / 21:9 / 4:3.
+  * 120 / 144 FPS (Interpolacion), Shaders HD-2D / xBRZ / CRT y Texturas HD.
+  * Modo Multi-Region y ROM Hacks: compatible con USA (SLUS-00553),
+    Europa (SCES-00840), Japon (SCPS-10050), Espanol (SLES-01258) y
+    Alundra - Definitive Edition.
+- Preparador de disco autonomo 'PREPARAR_DISCO.bat' / 'Alundra_Setup.exe'
+  (NO requiere tener Python instalado).
+- Quick Save / Save States (tecla F7) y menu de pausa/salida con ESC.
+- Soporte mejorado de mandos modernos (Xbox, PlayStation, 8BitDo Ultimate).
 
 --------------------------------------------------------------------------------
-CONTROLES POR DEFECTO:
+COMO JUGAR EN 3 SIMPLES PASOS / HOW TO PLAY IN 3 EASY STEPS:
 --------------------------------------------------------------------------------
-- Teclado:
-  * Flechas : Mover a Alundra
-  * Z : Saltar
-  * X : Atacar / Usar espada o herramienta
-  * C : Interactuar / Hablar / Coger objetos
-  * Enter : Pausa / Menu de Inventario
 
-- Mandos Xbox / PlayStation / DirectInput:
-  * Stick izquierdo / Cruceta : Mover a Alundra
-  * Boton A / Cruz : Saltar
-  * Boton X / Cuadrado : Atacar
-  * Boton B / Circulo : Interactuar / Accion
-  * Start : Menu / Inventario
+1. Copia tu imagen original de Alundra (.BIN/.CUE, .CHD, .ISO, .IMG o .PBP)
+   en la carpeta 'disc\'.
+   (Copy your legal Alundra disc image into the 'disc\' folder.)
 
+2. Haz doble clic en 'PREPARAR_DISCO.bat' (o abre 'Alundra_Launcher.exe'
+   y pulsa 'Preparar disco...').
+   - Si usas una version distinta a la espanola (USA, EUR, JAP o el ROM hack
+     'Alundra - Definitive Edition'), selecciona "Multi-Region / ROM Hack"
+     en el launcher.
+
+3. Pulsa 'JUGAR' en 'Alundra_Launcher.exe' (o abre 'JUGAR_ALUNDRA.bat').
+
+--------------------------------------------------------------------------------
+ATAJOS RAPIDOS EN PARTIDA / IN-GAME SHORTCUTS:
+--------------------------------------------------------------------------------
+- F7   : Menu de Guardado Rapido (Quick Save / Load)
+- F8   : Rebobinar (Rewind)
+- ESC  : Menu rapido (Reanudar / Pantalla completa / Salir del juego)
+- F11 / Alt+Enter : Pantalla completa
 ================================================================================

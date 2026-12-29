@@ -5,13 +5,17 @@ echo ========================================================
 echo   Iniciando Preparador de Disco Universal de Alundra
 echo ========================================================
 echo.
-py -3 "tools\setup_disc.py" %*
+if exist "tools\Alundra_Setup.exe" (
+    "tools\Alundra_Setup.exe" %*
+) else (
+    python "tools\setup_disc.py" %*
+)
 if %ERRORLEVEL% NEQ 0 (
     echo.
     echo Ocurrio un error preparando el disco.
     pause
 ) else (
     echo.
-    echo Todo listo. Ya puedes hacer doble clic en JUGAR_ALUNDRA.bat
+    echo Todo listo. Ya puedes abrir Alundra_Launcher.exe
     pause
 )
